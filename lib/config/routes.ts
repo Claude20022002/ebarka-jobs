@@ -8,74 +8,29 @@ export type RouteConfig = {
 };
 
 // Route configuration
+// NOTE: FasoJobs MVP — la taxonomie /jobs/* et les pages marketing
+// (faq, pricing, changelog, job-alerts) ont été supprimées (Phase 0).
+// Les routes /offres, /dashboard, /admin seront ajoutées au fil du MVP.
 export const routes: RouteConfig[] = [
   {
     path: '/',
-    name: 'Home',
+    name: 'Accueil',
   },
   {
     path: '/jobs',
-    name: 'Jobs',
+    name: 'Offres',
   },
   {
     path: '/jobs/[slug]',
-    name: 'Job Details',
-  },
-  {
-    path: '/jobs/type/[type]',
-    name: 'Job Type',
-  },
-  {
-    path: '/jobs/level/[level]',
-    name: 'Career Level',
-  },
-  {
-    path: '/jobs/language/[language]',
-    name: 'Language',
-  },
-  {
-    path: '/jobs/location/[location]',
-    name: 'Location',
-  },
-  {
-    path: '/jobs/types',
-    name: 'Job Types',
-  },
-  {
-    path: '/jobs/levels',
-    name: 'Career Levels',
-  },
-  {
-    path: '/jobs/languages',
-    name: 'Languages',
-  },
-  {
-    path: '/jobs/locations',
-    name: 'Job Locations',
-  },
-  {
-    path: '/pricing',
-    name: 'Pricing',
+    name: "Détail de l'offre",
   },
   {
     path: '/about',
-    name: 'About',
+    name: 'À propos',
   },
   {
     path: '/contact',
     name: 'Contact',
-  },
-  {
-    path: '/faq',
-    name: 'FAQ',
-  },
-  {
-    path: '/job-alerts',
-    name: 'Job Alerts',
-  },
-  {
-    path: '/changelog',
-    name: 'Changelog',
   },
 ];
 

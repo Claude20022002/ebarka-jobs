@@ -31,6 +31,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/contact`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
       url: `${baseUrl}/privacy`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
@@ -41,24 +47,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/cookies`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/changelog`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/faq`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.7,
     },
   ] as MetadataRoute.Sitemap;
 
@@ -79,56 +67,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: job.featured ? 0.9 : 0.7,
       }));
 
-    // Create sitemap entries for job category pages
-    const uniqueTypes = [
-      ...new Set(jobs.map((job) => job.type).filter(Boolean)),
-    ];
-    const typeRoutes = uniqueTypes.map((type) => ({
-      url: `${baseUrl}/jobs/type/${type.toLowerCase().replace(/\s+/g, '-')}`,
-      lastModified: new Date(),
-      changeFrequency: 'daily' as const,
-      priority: 0.6,
-    }));
-
-    // Create sitemap entries for career level pages
-    const uniqueLevels = [
-      ...new Set(jobs.flatMap((job) => job.career_level).filter(Boolean)),
-    ];
-    const levelRoutes = uniqueLevels.map((level) => ({
-      url: `${baseUrl}/jobs/level/${level.toLowerCase()}`,
-      lastModified: new Date(),
-      changeFrequency: 'daily' as const,
-      priority: 0.6,
-    }));
-
-    // Create sitemap entries for location pages
-    const locations = jobs.reduce((acc, job) => {
-      if (job.workplace_type === 'Remote' && !acc.includes('remote')) {
-        acc.push('remote');
-      }
-      if (job.workplace_country && !acc.includes(job.workplace_country)) {
-        acc.push(job.workplace_country);
-      }
-      return acc;
-    }, [] as string[]);
-
-    const locationRoutes = locations.map((location) => ({
-      url: `${baseUrl}/jobs/location/${location
-        .toLowerCase()
-        .replace(/\s+/g, '-')}`,
-      lastModified: new Date(),
-      changeFrequency: 'daily' as const,
-      priority: 0.6,
-    }));
-
     // Combine all routes
-    return [
-      ...staticRoutes,
-      ...jobRoutes,
-      ...typeRoutes,
-      ...levelRoutes,
-      ...locationRoutes,
-    ];
+    // NOTE: FasoJobs MVP — les pages catégories (type/level/location)
+    // ont été supprimées (Phase 0). Seules les offres individuelles
+    // sont ajoutées au sitemap.
+    return [...staticRoutes, ...jobRoutes];
   } catch (_error) {
     // Return static routes if there's an error fetching jobs
     return staticRoutes;
